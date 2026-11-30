@@ -108,7 +108,9 @@ app.post('/api/projetos', autenticar, async (req, res) => {
     const sql = 'INSERT INTO projetos (nome, descricao, tecnologias, link_github, ano, status) VALUES (?,?,?,?,?,?)';
     const [resultado] = await pool.execute(sql, [
         dados.nome, dados.descricao ?? '', dados.tecnologias ?? '',
-        dados.link_github ?? '', dados.ano ?? new Date().getFullYear(), 'publicado'
+        dados.link_github ?? '', dados.ano ?? new Date().getFullYear(), ['publicado', 'rascunho', 'arquivado'].includes(dados.status)
+    ? dados.status
+    : 'publicado'
     ]);
     res.status(201).json({id: resultado.insertId});
     } catch(erro){
@@ -168,7 +170,7 @@ app.get('/api/projetos', async (req, res) => {
 });
 app.get('/api/projetos/todos', autenticar, async (req, res) => {
     try{
-    const sql = "SELECT id, nome, descricao, tecnologias, link_github, ano FROM projetos ";
+    const sql = "SELECT id, nome, descricao, tecnologias, link_github, ano, status FROM projetos ";
     const [projetos] = await pool.query(sql);
     res.json(projetos);
     } catch(erro){

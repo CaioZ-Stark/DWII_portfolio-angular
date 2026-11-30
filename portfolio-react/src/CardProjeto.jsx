@@ -5,7 +5,7 @@ function CardProjeto({nome, descricao, tecnologias, link_github, ano, status}){
             <p className= "meta">{tecnologias} . {ano}</p>
             <p>{descricao}</p>
             
-            {link_github && <a>Ver no Github</a>}
+            {link_github && (<a>Ver no Github</a>)}
         </article>
     );
 }

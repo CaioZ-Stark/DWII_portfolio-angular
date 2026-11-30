@@ -777,15 +777,225 @@ Com o backend em execução, o frontend busca os dados na API e apresenta os pro
 Dessa forma, as informações deixam de depender de listas estáticas no frontend e passam a ser obtidas dinamicamente do banco de dados por meio da API em Node.js.
 
 ### Aula 28: rotas, login e cadastro
-​
-O front tem dois enderecos: `/` (o Portfolio) e `/gestao` (a area de gestao). Quem troca a tela e o React Router.
-Na gestao, o login pede o token para a API (`POST /api/login`), guarda no navegador e manda no cabecalho
-`Authorization` quando cadastra um projeto (`POST /api/projetos`).
-​
-Para entrar, o usuario precisa existir no banco (Aula 24):
-​
-    cd api-node
-    node criar-usuario.js email senha
+
+📌 **Descrição**
+
+Nesta aula, o frontend passou a utilizar React Router para controlar a navegação entre as páginas da aplicação.
+
+A aplicação possui três rotas, permitindo acessar suas diferentes telas sem recarregar completamente a página.
+
+O menu utiliza o componente `Link` do React Router para realizar a navegação.
+
+### 🌐 Rotas da aplicação
+
+| Rota | Função |
+|---|---|
+| `/` | Página inicial do portfólio. |
+| `/gestao` | Área de gerenciamento dos projetos. |
+| [Terceira rota] | [Descrição da tela correspondente]. |
+
+### 🔐 Login e autenticação
+
+A área de Gestão possui um formulário de login integrado à API Node.
+
+O login é realizado através do endpoint:
+
+`POST /api/login`
+
+O frontend envia o e-mail e a senha do usuário. Caso as credenciais estejam corretas, a API retorna um token JWT.
+
+Quando ocorre algum erro, a mensagem retornada pela API é apresentada na interface.
+
+### 🔑 Armazenamento do token
+
+Após o login, o token recebido é armazenado no `localStorage` do navegador.
+
+Ao acessar a área de Gestão, a aplicação verifica se já existe um token armazenado, permitindo recuperar a autenticação durante a navegação e após atualizar a página, enquanto o token estiver válido.
+
+O botão **Sair** remove o token armazenado no navegador e encerra o acesso à área de Gestão no frontend.
+
+### 🔒 Cadastro de projetos
+
+O formulário de cadastro está integrado ao endpoint:
+
+`POST /api/projetos`
+
+A requisição envia os dados do projeto em formato JSON e utiliza o token JWT no cabeçalho:
+
+```http
+Authorization: Bearer <token>
+```
+
+Os cinco campos enviados são:
+
+- `nome`;
+- `descricao`;
+- `tecnologias`;
+- `ano`;
+- `link_github`.
+
+Também é possível selecionar o status do projeto:
+
+- `publicado`;
+- `rascunho`;
+- `arquivado`.
+
+Após o cadastro, a aplicação apresenta uma mensagem de confirmação e atualiza a listagem de projetos.
+
+---
+
+## 🏆 Conceito B — Gestão de projetos e catálogo
+
+### 📋 Listagem de projetos na Gestão
+
+A área de Gestão apresenta todos os projetos cadastrados por meio do endpoint:
+
+`GET /api/projetos/todos`
+
+Essa rota exige autenticação e utiliza o token JWT no cabeçalho `Authorization`.
+
+Os projetos recebidos são armazenados no estado do React e apresentados utilizando `map()`, com uma propriedade `key` para identificar cada elemento.
+
+Diferentemente da página inicial, a Gestão também apresenta projetos com status de rascunho e arquivado.
+
+### 🗑️ Exclusão de projetos
+
+Cada projeto apresentado na Gestão possui um botão **Excluir**.
+
+Ao clicar no botão, a aplicação solicita confirmação e envia uma requisição:
+
+`DELETE /api/projetos/:id`
+
+A requisição utiliza o token JWT para autenticação.
+
+Após a exclusão realizada com sucesso pela API, o projeto é removido do estado local utilizando `filter()`.
+
+Dessa forma, a listagem é atualizada automaticamente, sem precisar recarregar a página.
+
+Caso a API retorne um erro, a mensagem correspondente é apresentada na interface.
+
+### 🧩 Catálogo de tecnologias
+
+O catálogo utiliza o endpoint:
+
+`GET /api/tecnologias`
+
+A aplicação apresenta as tecnologias recebidas dinamicamente da API.
+
+Assim como na listagem de projetos, o catálogo possui os seguintes controles:
+
+- Estado de carregamento;
+- Tratamento de erros;
+- Verificação da resposta HTTP por meio de `response.ok`.
+
+Esses recursos permitem informar ao usuário quando os dados estão sendo carregados ou quando ocorre algum problema na comunicação com a API.
+
+### 🔄 Atualização após operações
+
+Após cadastrar um projeto, a função responsável por buscar os projetos é executada novamente, atualizando os dados apresentados na Gestão.
+
+Na exclusão, o estado local é atualizado com `filter()`, retirando o projeto excluído sem realizar uma nova requisição de listagem.
+
+### 📊 Tabela de telas e requisições da API
+
+| Tela | Pedido à API | Precisa de token? |
+|---|---|---|
+| Início — Projetos | `GET /api/projetos` | Não |
+| Início — Catálogo | `GET /api/tecnologias` | Não |
+| Gestão — Login | `POST /api/login` | Não |
+| Gestão — Listagem de projetos | `GET /api/projetos/todos` | Sim |
+| Gestão — Cadastro de projetos | `POST /api/projetos` | Sim |
+| Gestão — Exclusão de projetos | `DELETE /api/projetos/:id` | Sim |
+
+### ⚠️ O que este frontend ainda não faz
+
+Apesar das funcionalidades implementadas, existem algumas limitações:
+
+**1. Edição de projetos**
+
+A API possui o endpoint `PUT /api/projetos/:id`, mas o frontend ainda não possui uma funcionalidade para editar os projetos cadastrados.
+
+**2. Gerenciamento de tecnologias**
+
+O frontend apresenta o catálogo de tecnologias, mas ainda não possui uma área de Gestão para cadastrar, editar ou excluir tecnologias.
+
+---
+
+## 🚀 Como executar o projeto do zero
+
+Para executar a aplicação, é necessário iniciar três serviços: MariaDB, API Node e frontend React.
+
+### 1. Banco de dados — MariaDB
+
+Inicie o serviço:
+
+```bash
+sudo service mariadb start
+```
+
+Na primeira configuração do banco, execute os scripts SQL a partir da pasta principal do repositório:
+
+```bash
+mysql -u root -p < sql/setup.sql
+mysql -u root -p < sql/usuarios.sql
+```
+
+Esses scripts configuram o banco e as tabelas necessárias.
+
+### 2. Backend — API Node
+
+Em outro terminal, entre na pasta da API:
+
+```bash
+cd api-node
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Caso ainda não exista um usuário cadastrado, crie um:
+
+```bash
+node criar-usuario.js seu@email.com '<senha>'
+```
+
+Inicie o servidor:
+
+```bash
+node server.js
+```
+
+A API ficará disponível em:
+
+`http://localhost:3000`
+
+### 3. Frontend — React
+
+Em um terceiro terminal, entre na pasta do frontend, onde está localizado o `package.json`.
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev -- --host 0.0.0.0
+```
+
+O frontend ficará disponível no endereço informado pelo Vite, normalmente:
+
+`http://localhost:5173`
+
+**Importante:** os três serviços precisam estar em execução para que a aplicação funcione corretamente.
+
+---
+
 
  ## 📝 Histórico de commits
 
