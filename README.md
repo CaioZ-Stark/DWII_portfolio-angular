@@ -776,6 +776,17 @@ Com o backend em execução, o frontend busca os dados na API e apresenta os pro
 
 Dessa forma, as informações deixam de depender de listas estáticas no frontend e passam a ser obtidas dinamicamente do banco de dados por meio da API em Node.js.
 
+### Aula 28: rotas, login e cadastro
+​
+O front tem dois enderecos: `/` (o Portfolio) e `/gestao` (a area de gestao). Quem troca a tela e o React Router.
+Na gestao, o login pede o token para a API (`POST /api/login`), guarda no navegador e manda no cabecalho
+`Authorization` quando cadastra um projeto (`POST /api/projetos`).
+​
+Para entrar, o usuario precisa existir no banco (Aula 24):
+​
+    cd api-node
+    node criar-usuario.js email senha
+
  ## 📝 Histórico de commits
 
 - `Aula 21: API do Portfólio em Node, GET /api/projetos com cors, Post /api/login`
