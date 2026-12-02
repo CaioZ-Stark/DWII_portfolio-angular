@@ -35,9 +35,16 @@ function NovoProjeto({token, onCriado}){
             if (onCriado) {
             await onCriado();
             }
-        }catch(falha){
-            setErro('Não deu para salvaar: ' + falha.message);
-        }
+        }catch (falha) {
+    if (falha instanceof TypeError) {
+        setErro(
+            'Não foi possível conectar ao servidor. ' +
+            'O cadastro está temporariamente indisponível.'
+        );
+    } else {
+        setErro('Não deu para salvar: ' + falha.message);
+    }
+}
         
     }
     return(

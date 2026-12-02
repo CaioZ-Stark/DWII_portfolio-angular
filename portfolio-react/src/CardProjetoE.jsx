@@ -17,8 +17,7 @@ function CardProjetoE({
             </p>
 
             <p>{descricao}</p>
-            <p className="meta">Status: {status}</p>git add .
-git commit -m "Aula 28: implementa login, cadastro e exclusão de projetos na Gestão"
+            <p className="meta">Status: {status}</p>
             {link_github && (
                 <a href={link_github} target="_blank" rel="noreferrer">
                     Ver no Github

@@ -1027,7 +1027,7 @@ O React Router utiliza `basename={import.meta.env.BASE_URL}` para reconhecer ess
 | `portfolio-react/src/NaoEncontrada.jsx` | Página apresentada para endereços inexistentes |
 | `portfolio-react/src/api.js` | Leitura do endereço da API por variável de ambiente |
 | `portfolio-react/public/projetos.json` | Cópia de reserva dos projetos |
-| `portfolio-react/public/tecnologias.json` | Cópia de reserva das tecnologias |
+| `portfolio-react/public/Catalogo.json` | Cópia de reserva das tecnologias |
 | `docs/` | Arquivos gerados para publicação no GitHub Pages |
 
 ### 🧭 Rotas da aplicação
@@ -1152,7 +1152,7 @@ Os arquivos JSON são armazenados na pasta `public/` do frontend e copiados auto
 | Arquivo | Conteúdo |
 |---|---|
 | `public/projetos.json` | Cópia dos projetos publicados |
-| `public/tecnologias.json` | Cópia das tecnologias cadastradas |
+| `public/Catalogo.json` | Cópia das tecnologias cadastradas |
 
 ### 🔄 Funcionamento da cópia de reserva
 
@@ -1171,7 +1171,7 @@ Esse comportamento permite manter a visualização dos projetos mesmo quando o b
 | Tela | Com a API disponível | Com a API indisponível |
 |---|---|---|
 | Início — Projetos | Exibe os projetos atuais do banco de dados | Exibe `projetos.json` e informa que é uma cópia |
-| Catálogo | Exibe as tecnologias atuais do banco de dados | Exibe a cópia `tecnologias.json` e apresenta um aviso |
+| Catálogo | Exibe as tecnologias atuais do banco de dados | Exibe a cópia `Catalogo.json` e apresenta um aviso |
 | Gestão | Permite login, consultar, cadastrar e excluir projetos | Apresenta uma mensagem de indisponibilidade e não permite operações administrativas |
 
 ### 🌐 Variáveis de ambiente
@@ -1194,7 +1194,7 @@ A aplicação tenta primeiro consultar:
 
 Quando a API não responde, o componente `CardCatalogo` busca os dados em:
 
-`tecnologias.json`
+`Catalogo.json`
 
 O catálogo possui controle dos estados de carregamento, erro e utilização da cópia de reserva.
 
