@@ -57,13 +57,14 @@ function Gestao(){
     async function buscarProjetos() {
         setCarregando(true);
         setErro('')
-        const dados = await responta.json();
+        
     try{
       const responta = await(fetch(API + '/api/projetos/todos', {headers: {
                 Authorization: `Bearer ${token}`
             }}));
-
+            const dados = await responta.json();
       if (!responta.ok) {
+        
         throw new Error(dados.erro || 'Erro ao buscar projetos');
 }
      
