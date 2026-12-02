@@ -14,23 +14,46 @@ function Gestao(){
 
     
 
-    async function entrar(e) {
-        e.preventDefault();
-        setErro('');
-        try{
-            const responta = await fetch(API + '/api/login', {
-                method: 'POST', headers: {'Content-Type' : 'application/json'}, body: JSON.stringify({ email: email, senha: senha}),
-            });
-            const dados = await responta.json();
-            if (!responta.ok){
-                throw new Error(dados.erro);
-            }
-            localStorage.setItem('token', dados.token);
-            setToken(dados.token);
-        }catch(falha){
-            setErro('Não deu para entrar: ' + falha.message);
+   async function entrar(e) {
+    e.preventDefault();
+    setErro('');
+
+    try {
+        const resposta = await fetch(API + '/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: email,
+                senha: senha
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.erro || 'Não foi possível realizar o login.');
         }
+
+        localStorage.setItem('token', dados.token);
+        setToken(dados.token);
+
+    }catch (falha) {
+    if (
+        falha instanceof TypeError ||
+        falha.name === 'TypeError' ||
+        falha.message.toLowerCase().includes('fetch')
+    ) {
+        setErro(
+            'Não foi possível conectar ao servidor. ' +
+            'O login está temporariamente indisponível. Tente novamente mais tarde.'
+        );
+    } else {
+        setErro('Não deu para entrar: ' + falha.message);
     }
+}
+}
     async function buscarProjetos() {
         setCarregando(true);
         setErro('')
@@ -39,9 +62,9 @@ function Gestao(){
                 Authorization: `Bearer ${token}`
             }}));
 
-      if (!responta.ok){
-        throw new Error('a API respondeu' + responta.status);
-      }
+      if (!responta.ok) {
+        throw new Error(dados.erro || 'Erro ao buscar projetos');
+}
       const dados = await responta.json();
       setProjetos(dados);
 
