@@ -1,3 +1,3 @@
-const API = 'https://laughing-barnacle-5g69x99pr6x43j4g-3000.app.github.dev';
+const API = import.meta.env.VITE_API_URL || '';
 
 export default API;

@@ -994,24 +994,257 @@ O frontend ficará disponível no endereço informado pelo Vite, normalmente:
 
 **Importante:** os três serviços precisam estar em execução para que a aplicação funcione corretamente.
 
-### Aula 29: o Portfolio publicado
-​
-Site: https://CaioZ-Stark.github.io/DWII_portfolio-angular/
-​
-O front publicado mora no GitHub Pages, que serve a pasta `docs/` deste repositorio. A API e o banco continuam
-no Codespace: com o Codespace desligado, o site abre e avisa que nao conseguiu carregar os projetos.
-​
-Para publicar de novo depois de mudar o front:
-​
-    cd portfolio-react
-    npm run publicar
-    cd ..
-    git add docs portfolio-react
-    git commit -m "Publica o Portfolio"
-    git push
-​
-Antes de mostrar o site para alguem: abrir o Codespace, subir o banco e a API, e por a porta 3000 em Public
-(ela volta para Private quando o Codespace reinicia).
+## 🚀 Aula 29 — Publicação e evolução do Portfólio
+
+Nesta etapa, o frontend React foi preparado para publicação no GitHub Pages, com recursos para continuar apresentando os dados mesmo quando a API estiver indisponível.
+
+O projeto utiliza o Vite para gerar a versão de produção e publica os arquivos estáticos por meio da pasta `docs/` do repositório.
+
+### 🌐 Publicação no GitHub Pages
+
+**Endereço do site:**
+
+https://CaioZ-Stark.github.io/DWII_portfolio-angular/
+
+O frontend é publicado pelo GitHub Pages, utilizando a pasta `docs/` localizada na raiz do repositório.
+
+A configuração de publicação utiliza o nome do repositório como caminho base:
+
+`/DWII_portfolio-angular/`
+
+O React Router utiliza `basename={import.meta.env.BASE_URL}` para reconhecer esse caminho e permitir a navegação correta entre as páginas.
+
+### 📍 Organização dos arquivos
+
+| Arquivo ou pasta | Responsabilidade |
+|---|---|
+| `portfolio-react/index.html` | Documento HTML principal, idioma, título, descrição e favicon |
+| `portfolio-react/src/main.jsx` | Inicialização do React e configuração do BrowserRouter |
+| `portfolio-react/src/App.jsx` | Configuração das rotas da aplicação |
+| `portfolio-react/src/Cabecalho.jsx` | Menu de navegação com React Router e Link |
+| `portfolio-react/src/Inicio.jsx` | Apresentação dos projetos e contato |
+| `portfolio-react/src/Gestao.jsx` | Login e gerenciamento dos projetos |
+| `portfolio-react/src/NaoEncontrada.jsx` | Página apresentada para endereços inexistentes |
+| `portfolio-react/src/api.js` | Leitura do endereço da API por variável de ambiente |
+| `portfolio-react/public/projetos.json` | Cópia de reserva dos projetos |
+| `portfolio-react/public/tecnologias.json` | Cópia de reserva das tecnologias |
+| `docs/` | Arquivos gerados para publicação no GitHub Pages |
+
+### 🧭 Rotas da aplicação
+
+O frontend possui três configurações de rota:
+
+| Rota | Função |
+|---|---|
+| `/` | Página inicial do portfólio |
+| `/gestao` | Área de gerenciamento dos projetos |
+| `*` | Página personalizada para endereços não encontrados |
+
+A navegação é realizada pelo React Router, utilizando o componente `Link`.
+
+A configuração também permite acessar diretamente a página de Gestão pelo endereço publicado, sem precisar passar primeiro pela página inicial.
+
+### 🎨 Personalização do HTML
+
+O arquivo `index.html` foi personalizado para melhorar a identificação e apresentação do site.
+
+Foram configurados:
+
+- Idioma do documento: `pt-BR`;
+- Título personalizado: `Portfólio | Caio`;
+- Meta description com a descrição do portfólio;
+- Favicon personalizado em formato SVG.
+
+Essas configurações fazem parte da versão de produção e são incluídas durante a publicação.
+
+### ⚙️ Configuração da API
+
+O endereço da API é definido por uma variável de ambiente, evitando deixar a URL diretamente no código do frontend.
+
+Arquivo `portfolio-react/.env`:
+
+```env
+VITE_API_URL=https://endereco-publico-da-api
+```
+
+Arquivo `portfolio-react/src/api.js`:
+
+```javascript
+const API = import.meta.env.VITE_API_URL;
+
+export default API;
+```
+
+O Vite disponibiliza essa variável ao frontend durante o processo de build.
+
+A API utilizada no desenvolvimento é executada separadamente do GitHub Pages.
+
+### 📦 Processo de publicação
+
+O script `publicar`, configurado no `package.json` do frontend, executa o build de produção e direciona os arquivos para a pasta `docs`.
+
+Para gerar uma nova versão do site:
+
+Entre na pasta do frontend:
+
+```bash
+cd portfolio-react
+```
+
+Execute o comando:
+
+```bash
+npm run publicar
+```
+
+Volte para a raiz do repositório:
+
+```bash
+cd ..
+```
+
+Adicione os arquivos atualizados:
+
+```bash
+git add docs portfolio-react README.md
+```
+
+Crie um commit:
+
+```bash
+git commit -m "Atualiza publicação do portfólio React"
+```
+
+Envie as alterações:
+
+```bash
+git push origin main
+```
+
+A pasta `docs/` contém o `index.html`, os arquivos de recursos e o `404.html`, utilizado pelo GitHub Pages para encaminhar a aplicação às suas rotas do React Router.
+
+### ✅ Verificações antes da apresentação
+
+Antes de apresentar o portfólio, é importante:
+
+1. Iniciar o MariaDB.
+2. Iniciar a API Node.
+3. Conferir se a porta 3000 está acessível publicamente.
+4. Verificar se o endereço da API está configurado corretamente no `.env`.
+5. Conferir se a página inicial está abrindo.
+6. Testar o acesso direto à rota `/gestao`.
+7. Testar um endereço inexistente.
+8. Verificar o título, o idioma e o favicon.
+9. Executar novamente o build e publicar a pasta `docs/` após alterações no frontend.
+
+---
+
+## 🏆 Conceito B — Portfólio com cópias de reserva
+
+### 📌 Descrição
+
+Nesta etapa, o frontend passou a possuir cópias de reserva dos projetos e das tecnologias, permitindo que as informações continuem disponíveis mesmo quando a API não responde.
+
+Os arquivos JSON são armazenados na pasta `public/` do frontend e copiados automaticamente para a versão de produção durante o build do Vite.
+
+### 📁 Arquivos de reserva
+
+| Arquivo | Conteúdo |
+|---|---|
+| `public/projetos.json` | Cópia dos projetos publicados |
+| `public/tecnologias.json` | Cópia das tecnologias cadastradas |
+
+### 🔄 Funcionamento da cópia de reserva
+
+Na página inicial, a aplicação tenta obter os projetos diretamente da API por meio de:
+
+`GET /api/projetos`
+
+Caso a requisição falhe ou retorne uma resposta HTTP de erro, o frontend busca os dados em `projetos.json`.
+
+Quando a cópia de reserva é utilizada, a interface apresenta um aviso informando que os dados exibidos não foram obtidos diretamente da API.
+
+Esse comportamento permite manter a visualização dos projetos mesmo quando o backend está indisponível.
+
+### 📊 Funcionamento com a API e sem a API
+
+| Tela | Com a API disponível | Com a API indisponível |
+|---|---|---|
+| Início — Projetos | Exibe os projetos atuais do banco de dados | Exibe `projetos.json` e informa que é uma cópia |
+| Catálogo | Exibe as tecnologias atuais do banco de dados | Exibe a cópia `tecnologias.json` e apresenta um aviso |
+| Gestão | Permite login, consultar, cadastrar e excluir projetos | Apresenta uma mensagem de indisponibilidade e não permite operações administrativas |
+
+### 🌐 Variáveis de ambiente
+
+A URL da API é configurada por meio da variável `VITE_API_URL`, utilizada pelo arquivo `api.js`.
+
+Dessa forma, o endereço do backend pode ser alterado sem precisar modificar as funções de busca dos componentes.
+
+---
+
+## 🏆 Conceito A — Acabamento e disponibilidade do Portfólio
+
+### 🧩 Cópia de reserva do catálogo
+
+Além dos projetos, o catálogo de tecnologias também possui uma cópia de reserva.
+
+A aplicação tenta primeiro consultar:
+
+`GET /api/tecnologias`
+
+Quando a API não responde, o componente `CardCatalogo` busca os dados em:
+
+`tecnologias.json`
+
+O catálogo possui controle dos estados de carregamento, erro e utilização da cópia de reserva.
+
+Quando os dados são carregados do arquivo JSON, a interface apresenta um aviso indicando que está utilizando uma cópia das tecnologias.
+
+Caso tanto a API quanto o arquivo de reserva estejam indisponíveis, uma mensagem de erro é apresentada ao visitante.
+
+### ⚠️ Tratamento de falhas na Gestão
+
+A área de Gestão depende da API para realizar a autenticação e as operações administrativas.
+
+Quando não é possível estabelecer conexão com o servidor, a aplicação apresenta mensagens próprias, informando que a Gestão está temporariamente indisponível.
+
+Dessa forma, o usuário recebe uma explicação compreensível em vez de mensagens técnicas do navegador, como `Failed to fetch`.
+
+Os erros retornados pela API também são apresentados na interface, permitindo identificar situações como credenciais inválidas ou falhas nas operações.
+
+### 🔄 Atualização dos dados e necessidade de publicação
+
+Os projetos novos aparecem no portfólio sem precisar gerar uma nova publicação do frontend porque são cadastrados no banco de dados e buscados diretamente pela API quando a página é carregada.
+
+As alterações realizadas no banco de dados ficam disponíveis nas próximas consultas à API.
+
+Já as alterações no CSS exigem uma nova publicação, pois os estilos fazem parte dos arquivos compilados pelo Vite durante o build.
+
+O mesmo procedimento é necessário para alterações no HTML, nos componentes React e nos arquivos JSON de reserva, pois são recursos estáticos incluídos na versão publicada.
+
+### ⚠️ Limitações atuais do frontend
+
+Apesar das funcionalidades implementadas, algumas operações ainda não estão disponíveis pela interface:
+
+**1. Edição de projetos**
+
+A API possui o endpoint `PUT /api/projetos/:id`, mas o frontend ainda não possui um formulário ou botão para editar os projetos cadastrados.
+
+**2. Gerenciamento de tecnologias**
+
+O catálogo permite consultar e apresentar as tecnologias, incluindo a utilização da cópia de reserva. Entretanto, o frontend ainda não possui uma área administrativa para cadastrar, editar ou excluir tecnologias, embora a API disponibilize essas operações.
+
+---
+
+## 📌 Considerações finais — Publicação e disponibilidade
+
+O frontend passou a utilizar o GitHub Pages para disponibilizar o portfólio, mantendo a API Node e o banco MariaDB como serviços independentes.
+
+A utilização de cópias de reserva permite que os visitantes continuem consultando os projetos e as tecnologias mesmo durante a indisponibilidade do backend.
+
+Também foram aplicados recursos de navegação, personalização do documento HTML, tratamento de falhas e organização das configurações de publicação.
+
+Essas melhorias ampliaram a disponibilidade e a organização do portfólio, aproximando o projeto de uma aplicação web preparada para publicação e utilização por outros usuários.
 
 ---
 

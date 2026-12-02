@@ -46,7 +46,14 @@ function Gestao(){
       setProjetos(dados);
 
     }catch(falha){
-      setErro('Não deu para carregar os projetos: ' + falha.message);
+      if (falha instanceof TypeError) {
+        setErro(
+            'Não foi possível conectar ao servidor. ' +
+            'A área de gestão está temporariamente indisponível.'
+        );
+    } else {
+        setErro('Não deu para carregar os projetos: ' + falha.message);
+    }
     }finally {
         setCarregando(false);
     }   
@@ -91,7 +98,14 @@ function Gestao(){
             );
 
         } catch (falha) {
-            setErro('Não deu para excluir o projeto: ' + falha.message);
+            if (falha instanceof TypeError) {
+        setErro(
+            'Não foi possível conectar ao servidor. ' +
+            'A área de gestão está temporariamente indisponível.'
+        );
+    } else {
+        setErro('Não deu para carregar os projetos: ' + falha.message);
+    }
         } finally {
             setExcluindoId(null);
         }
